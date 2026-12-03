@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade Cabinet Events</title>
+  <meta name="description" content="A community-powered arcade of open-source GitHub games.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="marquee">
+    <h1>Arcade Cabinet Events</h1>
+    <p>Open-source games, chosen by the community.</p>
+  </header>
+
+  <main class="layout">
+    <section class="cabinet" aria-label="Arcade cabinet">
+      <img class="cabinet-art" src="arcade-cabinet.png" alt="Neon arcade cabinet">
+      <div class="screen" id="screen">
+        <div class="attract" id="attract">
+          <p class="blink">INSERT COIN</p>
+          <p class="hint">Pick a game to start</p>
+        </div>
+        <iframe id="game-frame" title="Game" allow="autoplay; fullscreen; gamepad" hidden></iframe>
+      </div>
+      <button class="coin-slot" id="coin" type="button" aria-label="Play a random game"></button>
+    </section>
+
+    <aside class="panel">
+      <div class="now-playing" id="now-playing" hidden>
+        <h2 id="np-title"></h2>
+        <p id="np-desc"></p>
+        <p class="meta" id="np-meta"></p>
+        <div class="actions">
+          <button type="button" id="fullscreen">Fullscreen</button>
+          <a id="np-open" target="_blank" rel="noopener">Open game ↗</a>
+          <a id="np-repo" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </div>
+
+      <h2>Game select <span id="count"></span></h2>
+      <input type="search" id="filter" placeholder="Search games…" aria-label="Search games">
+      <ul class="game-list" id="game-list" aria-live="polite"></ul>
+
+      <a class="submit" id="submit-link" href="#" target="_blank" rel="noopener">+ Submit a game</a>
+      <p class="fine-print">Submissions are GitHub issues. A GitHub Action validates each game, merges it into <code>games.json</code>, and redeploys the cabinet.</p>
+    </aside>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

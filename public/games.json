@@ -1,0 +1,40 @@
+{
+  "games": [
+    {
+      "id": "selenebun-bullethell",
+      "title": "Bullet Hell",
+      "repo": "selenebun/bullethell",
+      "repoUrl": "https://github.com/selenebun/bullethell",
+      "playUrl": "https://selenebun.github.io/bullethell/",
+      "description": "A bullet hell game programmed using HTML5 and JS.",
+      "license": "MIT",
+      "controls": "Arrows/WASD move, Z fire, X slow time, C bomb",
+      "submittedBy": "beardofedu",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "ellisonleao-clumsy-bird",
+      "title": "Clumsy Bird",
+      "repo": "ellisonleao/clumsy-bird",
+      "repoUrl": "https://github.com/ellisonleao/clumsy-bird",
+      "playUrl": "https://ellisonleao.github.io/clumsy-bird/",
+      "description": "A MelonJS port of the famous Flappy Bird game.",
+      "license": "GPL-3.0",
+      "controls": "Space, click, or tap to flap",
+      "submittedBy": "beardofedu",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "nebez-floppybird",
+      "title": "Floppy Bird",
+      "repo": "nebez/floppybird",
+      "repoUrl": "https://github.com/nebez/floppybird",
+      "playUrl": "https://nebez.github.io/floppybird/",
+      "description": "An HTML5 take on the flappy bird hype.",
+      "license": "Apache-2.0",
+      "controls": "Space or click to flap",
+      "submittedBy": "beardofedu",
+      "addedAt": "2026-12-03"
+    }
+  ]
+}

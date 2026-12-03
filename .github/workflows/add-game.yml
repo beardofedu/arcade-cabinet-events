@@ -1,0 +1,87 @@
+name: Add game from issue
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: game-catalog
+  cancel-in-progress: false
+
+jobs:
+  add-game:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'game-submission')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate submission and update games.json
+        id: catalog
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/add-game.mjs
+
+      - name: Open and merge catalog pull request
+        if: steps.catalog.outputs.result == 'added'
+        env:
+          GAME_TITLE: ${{ steps.catalog.outputs.title }}
+          GAME_ID: ${{ steps.catalog.outputs.id }}
+        run: |
+          branch="game/issue-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add public/games.json
+          git commit -m "Add ${GAME_TITLE} to the arcade (#${ISSUE_NUMBER})"
+          git push --force origin "$branch"
+          pr_url=$(gh pr create --base main --head "$branch" \
+            --title "Add ${GAME_TITLE} to the arcade" \
+            --body "Adds \`${GAME_ID}\` to \`public/games.json\`. Closes #${ISSUE_NUMBER}.")
+          gh pr merge "$pr_url" --squash --delete-branch
+          echo "PR_URL=$pr_url" >> "$GITHUB_ENV"
+
+      - name: Redeploy the arcade
+        if: steps.catalog.outputs.result == 'added'
+        run: gh workflow run pages.yml --ref main
+
+      - name: Report result on the issue
+        if: always() && steps.catalog.outputs.result != ''
+        env:
+          RESULT: ${{ steps.catalog.outputs.result }}
+          MESSAGE: ${{ steps.catalog.outputs.message }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          case "$RESULT" in
+            added)
+              gh issue comment "$ISSUE_NUMBER" --body "${MESSAGE}
+
+          Merged in ${PR_URL}. The arcade is redeploying: ${PAGES_URL}"
+              gh issue edit "$ISSUE_NUMBER" --add-label added --remove-label needs-changes || true
+              gh issue close "$ISSUE_NUMBER" --reason completed
+              ;;
+            duplicate)
+              gh issue comment "$ISSUE_NUMBER" --body "$MESSAGE"
+              gh issue close "$ISSUE_NUMBER" --reason "not planned"
+              ;;
+            *)
+              gh issue comment "$ISSUE_NUMBER" --body "$MESSAGE"
+              gh issue edit "$ISSUE_NUMBER" --add-label needs-changes || true
+              ;;
+          esac
