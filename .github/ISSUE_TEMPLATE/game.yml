@@ -1,0 +1,65 @@
+name: Submit a game
+description: Add an open-source browser game to the community cabinet.
+title: "[Game]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit the original public GitHub repository and a browser-playable HTTPS URL.
+        No downloads, ROMs, forks, or unrecognized licenses. Use plain text on one line per field.
+        The bot validates metadata, not gameplay or safety. Maintainers may remove unsuitable entries.
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+      placeholder: My great game
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Short description
+      description: Up to 240 characters.
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub repository
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: input
+    id: play
+    attributes:
+      label: Playable URL
+      placeholder: https://owner.github.io/repository/
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: SPDX license
+      description: Must exactly match the license detected by the GitHub API, e.g. MIT or GPL-3.0.
+    validations:
+      required: true
+  - type: dropdown
+    id: genre
+    attributes:
+      label: Genre
+      options:
+        - Arcade
+        - Puzzle
+        - Racing
+        - Action
+        - Strategy
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Controls
+      placeholder: Arrow keys to move; Space to jump.
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+{
+  "name": "arcade-cabinet-events",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "node --check public/app.js && node --check scripts/submit-game.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

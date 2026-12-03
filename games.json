@@ -1,0 +1,32 @@
+[
+  {
+    "id": "gabrielecirulli-2048",
+    "title": "2048",
+    "description": "Slide, combine, repeat. Chase the elusive 2048 tile in the original number puzzle.",
+    "repository": "https://github.com/gabrielecirulli/2048",
+    "playUrl": "https://gabrielecirulli.github.io/2048/",
+    "license": "MIT",
+    "genre": "Puzzle",
+    "controls": "Arrow keys or swipe to move tiles. Matching tiles merge."
+  },
+  {
+    "id": "ellisonleao-clumsy-bird",
+    "title": "Clumsy Bird",
+    "description": "One tiny bird. An endless wall of pipes. Find your rhythm in this pixel-art flyer.",
+    "repository": "https://github.com/ellisonleao/clumsy-bird",
+    "playUrl": "https://ellisonleao.github.io/clumsy-bird/",
+    "license": "GPL-3.0",
+    "genre": "Arcade",
+    "controls": "Click, tap, or press Space to flap. Avoid the pipes."
+  },
+  {
+    "id": "jakesgordon-javascript-racer",
+    "title": "JavaScript Racer",
+    "description": "Old-school curves and an open road. A pseudo-3D racer built for the browser.",
+    "repository": "https://github.com/jakesgordon/javascript-racer",
+    "playUrl": "https://jakesgordon.com/games/racer/",
+    "license": "MIT",
+    "genre": "Racing",
+    "controls": "Arrow keys to accelerate, brake, and steer. Open original: this host blocks embedding."
+  }
+]
