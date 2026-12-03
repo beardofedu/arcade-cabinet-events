@@ -25,6 +25,18 @@
       "addedAt": "2026-12-03"
     },
     {
+      "id": "kenrick95-c4",
+      "title": "Connect Four",
+      "repo": "kenrick95/c4",
+      "repoUrl": "https://github.com/kenrick95/c4",
+      "playUrl": "https://kenrick95.github.io/c4/",
+      "description": "Connect Four game in JS + Canvas.",
+      "license": "MIT",
+      "controls": "Click a column",
+      "submittedBy": "beardofedu",
+      "addedAt": "2026-12-03"
+    },
+    {
       "id": "nebez-floppybird",
       "title": "Floppy Bird",
       "repo": "nebez/floppybird",
