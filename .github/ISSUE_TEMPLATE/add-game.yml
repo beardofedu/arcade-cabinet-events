@@ -1,0 +1,47 @@
+name: 🕹️ Add a game to the cabinet
+description: Submit an open-source, browser-playable game hosted on GitHub.
+title: "[Game]: "
+labels: ["game-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding a game! When you submit this issue, a GitHub Action validates it, updates `public/games.json` through a pull request, merges it, and redeploys the arcade.
+        Requirements: the repository must be **public on GitHub**, have an **open-source license**, and be playable in a browser at an **https** URL that allows embedding (GitHub Pages works great).
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: GitHub repository as owner/name or a full URL.
+      placeholder: gabrielecirulli/2048
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+      placeholder: "2048"
+    validations:
+      required: true
+  - type: input
+    id: play_url
+    attributes:
+      label: Play URL
+      description: An https URL where the game runs in a browser.
+      placeholder: https://gabrielecirulli.github.io/2048/
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences shown in the cabinet's game list.
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Controls
+      placeholder: Arrow keys
+    validations:
+      required: false
